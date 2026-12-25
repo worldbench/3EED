@@ -322,7 +322,7 @@ class Joint3DDataset(Dataset):
             tokens_positive[c][1] = end_span
 
         # Positive map (for soft token prediction)
-        tokenized = self.tokenizer.batch_encode_plus(
+        tokenized = self.tokenizer(
             [' '.join(anno['utterance'].replace(',', ' ,').split())],
             padding="longest", return_tensors="pt"
         )
@@ -399,7 +399,7 @@ class TextClassifier(nn.Module):
         )
 
     def forward(self, utterances):
-        tokenized = self.tokenizer.batch_encode_plus(
+        tokenized = self.tokenizer(
             utterances, padding="longest", return_tensors="pt"
         ).to(DEVICE)
         encoded_text = self.text_encoder(**tokenized)
